@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme tokens */
+:root {
+  --bg-1: #061026;
+  --bg-2: #071124;
+  --card-glass: rgba(255,255,255,0.03);
+  --card-border: rgba(255,255,255,0.06);
+  --accent-gold: #D4A84A;
+  --navy: #072147;
+  --btn-gradient-from: #0f2b4b;
+  --btn-gradient-to: #12335a;
+}
+
+/* Body */
+body {
+  background: linear-gradient(180deg, var(--bg-1), var(--bg-2));
+  color: #e6eef8;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Glass card utility */
+.card-glass {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 1px solid var(--card-border);
+  backdrop-filter: blur(8px);
+  border-radius: 14px;
+  box-shadow: 0 8px 40px rgba(2,6,23,0.6);
+}
+
+/* Buttons */
+/* Use @apply only for utility classes supported by Tailwind's @apply (no arbitrary bracket values). */
+.btn-primary {
+  @apply inline-flex items-center gap-2 px-5 py-3 rounded-lg font-semibold text-white shadow-md;
+  border: 1px solid rgba(255,255,255,0.04);
+  background-image: linear-gradient(90deg, var(--btn-gradient-from), var(--btn-gradient-to));
+  background-size: 200% 200%;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
+}
+.btn-primary:active {
+  transform: translateY(1px);
+}
+
+/* Ghost button adjusted to avoid arbitrary values inside @apply */
+.btn-ghost {
+  @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg text-slate-200 border border-transparent;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.btn-ghost:hover {
+  border-color: rgba(255,255,255,0.06); /* equivalent to white/6 */
+}
+
+/* Floating gradient helper */
+.floating-gradient {
+  position: absolute;
+  filter: blur(60px);
+  opacity: 0.8;
+  transform: translateZ(0);
+}
+
+/* Small utility tweaks */
+.container {
+  max-width: 1100px;
+}
+
+/* Ensure focus outlines are visible for accessibility */
+:focus {
+  outline: 3px solid rgba(212,168,74,0.18);
+  outline-offset: 2px;
+}

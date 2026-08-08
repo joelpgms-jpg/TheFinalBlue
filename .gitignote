@@ -1,0 +1,42 @@
+# Node / Next
+node_modules/
+.next/
+out/
+dist/
+
+# Env files (do NOT commit secrets)
+.env.local
+.env.*.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor directories and files
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# Misc
+coverage/
+.cache/
+.vscode/
+public/favicon.ico
+*.log
+
+# Optional lockfile if you prefer not to commit it (usually keep it)
+# package-lock.json
+# yarn.lock
